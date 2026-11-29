@@ -53,7 +53,6 @@ jobs:
         cmake .. -DCMAKE_BUILD_TYPE=OBC -G"Unix Makefiles" -DBOARD_TYPE=OBC_REVISION_2 -DDEBUG=0
         make
 
-
     - name: Build (Release-OBC Rev4)
       run: |
         source .venv/bin/activate
@@ -81,7 +80,6 @@ jobs:
         cd build
         cmake .. -DCMAKE_BUILD_TYPE=OBC -G"Unix Makefiles" -DBOARD_TYPE=OBC_REVISION_2 -DDEBUG=1
         make
-
 
     - name: Build (Debug-OBC Rev4)
       run: |
