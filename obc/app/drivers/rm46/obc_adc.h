@@ -1,8 +1,5 @@
 #pragma once
 
-#include "obc_logging.h"
-#include "obc_errors.h"
-
 #include <FreeRTOS.h>
 #include <os_portmacro.h>
 #include <os_semphr.h>
