@@ -1,10 +1,10 @@
-#include "obc_logging_codec.h"
-#include "obc_log_file_ids.h"
-#include "obc_errors.h"
-
 #include <gtest/gtest.h>
 
 #include <cstring>
+
+#include "obc_errors.h"
+#include "obc_log_file_ids.h"
+#include "obc_logging_codec.h"
 
 TEST(TestLogCodec, EncodeDecodeErrorCodeRoundTrip) {
   binary_log_entry_t entry = {};
