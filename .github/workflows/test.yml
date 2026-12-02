@@ -35,3 +35,9 @@ jobs:
       run: |
         cd build
         ctest --verbose
+
+    - name: Test alert submission and telemetry codec
+      run: |
+        cmake -S test/alerts -B build-alert-tests
+        cmake --build build-alert-tests -j 4
+        ctest --test-dir build-alert-tests --output-on-failure
