@@ -19,6 +19,12 @@
 #define CC1120_CALIBRATION_VOLTAGE 0U
 #define CC1120_TEMPERATURE_COEFFICIENT 2.6733f
 
+// TO IMPLEMENT
+#define CC1120_ADC_MODULE 0U
+#define CC1120_ADC_GROUP 0U
+#define CC1120_ADC_CHANNEL 0U
+#define CC1120_ADC_BLOCK_TIME portMAX_DELAY
+
 static const register_setting_t cc1120SettingsStd[] = {
     // Set GPIO 0 to RXFIFO_THR_PKT
     {CC1120_REGS_IOCFG0, 0x01U},
@@ -506,15 +512,15 @@ static obc_error_code_t cc1120ReadVoltage(float *voltage, adc_module_t adc, adc_
   return OBC_ERR_CODE_SUCCESS;
 }
 
-obc_error_code_t cc1120ReadTemperature(float *temperature, adc_module_t adc, adc_channel_t channel, adc_group_t group,
-                                       TickType_t blockTime) {
+obc_error_code_t cc1120ReadTemperature(float *temperature) {
   if (!temperature) {
     return OBC_ERR_CODE_INVALID_ARG;
   }
 
   obc_error_code_t errCode;
   float voltage = 0.0f;
-  RETURN_IF_ERROR_CODE(cc1120ReadVoltage(&voltage, adc, channel, group, blockTime));
+  RETURN_IF_ERROR_CODE(
+      cc1120ReadVoltage(&voltage, CC1120_ADC_MODULE, CC1120_ADC_CHANNEL, CC1120_ADC_GROUP, CC1120_ADC_BLOCK_TIME));
 
   // conversion formula given for single-point calibration in section 1.4.1 of the
   // user guide found here: https://www.ti.com/lit/an/swra415d/swra415d.pdf?ts=1709859129032
