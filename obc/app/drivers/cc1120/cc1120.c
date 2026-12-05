@@ -13,6 +13,11 @@
 
 #define CC1120_RND_CONFIG 0x80
 
+// TO IMPLEMENT
+#define CC1120_CALIBRATION_TEMPERATURE 0U
+#define CC1120_CALIBRATION_VOLTAGE 0U
+#define CC1120_TEMPERATURE_COEFFICIENT 2.6733f
+
 static const register_setting_t cc1120SettingsStd[] = {
     // Set GPIO 0 to RXFIFO_THR_PKT
     {CC1120_REGS_IOCFG0, 0x01U},
@@ -472,5 +477,48 @@ obc_error_code_t cc1120Rng(uint8_t *randomValue) {
   RETURN_IF_ERROR_CODE(cc1120ReadFifo(&receivedData, 1));
   (*randomValue) &= ~(1 << 7);
   (*randomValue) ^= receivedData;
+  return OBC_ERR_CODE_SUCCESS;
+}
+
+/**
+ * @brief Reads the voltage from the CC1120
+ *
+ * @param voltage - A pointer to a float to store the voltage in
+ * @param adc - The ADC module to use
+ * @param channel - The ADC channel to use
+ * @param group - The ADC group to use
+ * @param blockTime - The time to block while waiting for the read
+ * @return obc_error_code_t - Whether or not the register read was successful
+ */
+static obc_error_code_t cc1120ReadVoltage(float *voltage, adc_module_t adc, adc_channel_t channel, adc_group_t group,
+                                          TickType_t blockTime) {
+  if (!voltage) {
+    return OBC_ERR_CODE_INVALID_ARG;
+  }
+
+  obc_error_code_t errCode;
+  uint16_t reading = 0;
+  RETURN_IF_ERROR_CODE(adcGetSingleData(adc, channel, group, &reading, blockTime));
+
+  RETURN_IF_ERROR_CODE(adcDigitalToAnalog(reading, voltage));
+
+  return OBC_ERR_CODE_SUCCESS;
+}
+
+obc_error_code_t cc1120ReadTemperature(float *temperature, adc_module_t adc, adc_channel_t channel, adc_group_t group,
+                                       TickType_t blockTime) {
+  if (!temperature) {
+    return OBC_ERR_CODE_INVALID_ARG;
+  }
+
+  obc_error_code_t errCode;
+  float voltage = 0.0f;
+  RETURN_IF_ERROR_CODE(cc1120ReadVoltage(&voltage, adc, group, channel, blockTime));
+
+  // conversion formula given for single-point calibration in section 1.4.1 of the
+  // user guide found here: https://www.ti.com/lit/an/swra415d/swra415d.pdf?ts=1709859129032
+  *temperature =
+      CC1120_CALIBRATION_TEMPERATURE + ((voltage - CC1120_CALIBRATION_VOLTAGE) / CC1120_TEMPERATURE_COEFFICIENT);
+
   return OBC_ERR_CODE_SUCCESS;
 }
