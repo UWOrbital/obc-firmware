@@ -513,7 +513,7 @@ obc_error_code_t cc1120ReadTemperature(float *temperature, adc_module_t adc, adc
 
   obc_error_code_t errCode;
   float voltage = 0.0f;
-  RETURN_IF_ERROR_CODE(cc1120ReadVoltage(&voltage, adc, group, channel, blockTime));
+  RETURN_IF_ERROR_CODE(cc1120ReadVoltage(&voltage, adc, channel, group, blockTime));
 
   // conversion formula given for single-point calibration in section 1.4.1 of the
   // user guide found here: https://www.ti.com/lit/an/swra415d/swra415d.pdf?ts=1709859129032
