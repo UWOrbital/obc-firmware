@@ -1,9 +1,10 @@
 #include "obc_logging_codec.h"
-#include "obc_log_file_ids.h"
-#include "data_pack_utils.h"
-#include "data_unpack_utils.h"
 
 #include <string.h>
+
+#include "data_pack_utils.h"
+#include "data_unpack_utils.h"
+#include "obc_log_file_ids.h"
 
 // Wire format layout is documented in obc_logging_codec.h. This file implements
 // pack/unpack of individual records and file-path ID lookup against the

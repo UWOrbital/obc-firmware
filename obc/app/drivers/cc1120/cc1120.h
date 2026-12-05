@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stdint.h>
+
 #include "obc_errors.h"
 #include "obc_adc.h"
 
