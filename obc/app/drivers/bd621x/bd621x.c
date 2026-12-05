@@ -13,7 +13,6 @@
 #define MOTOR_SPEED_LOWER_BOUND 0.01  // (m/s) Arbitrarily chosen lower bound for motor speed.
 #define MOTOR_MAX_FREQUENCY 100000    // (Hz) Max frequency allowed for the brushless motor,  Pg. 11 in the datasheet.
 #define MOTOR_MIN_FREQUENCY 20000     // (Hz) Min frequency allowed for the brushless motor, Pg. 11 in the datasheet.
-
 #define MOTOR_MAX_DUTY 100  // The maximum duty cycle allowed in percent.
 
 /**

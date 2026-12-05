@@ -1549,6 +1549,9 @@ void pwmSetDuty(hetRAMBASE_t * hetRAM, uint32 pwm, uint32 pwmDuty)
     hetRAM->Instruction[(pwm << 1U) + 41U].Data = (((pwmPeriod * pwmDuty) / 100U) << 7U) + 128U;
 }
 
+/** Modified to use 1745.455MHz in PWM period calculation, as VCLK2 frequency has
+been modified to be HCLK/3 instead of HCLK/2. As a result each HET timeslot is longer
+than it was originally. */
 
 /** @fn void pwmSetSignal(hetRAMBASE_t * hetRAM, uint32 pwm, hetSIGNAL_t signal)
 *   @brief Set period
@@ -1581,7 +1584,7 @@ void pwmSetSignal(hetRAMBASE_t * hetRAM, uint32 pwm, hetSIGNAL_t signal)
 
     if(hetRAM == hetRAM1)
     {
-        pwmPeriod = (signal.period * 1000.0F) / 1163.636F;
+        pwmPeriod = (signal.period * 1000.0F) / 1745.455F;
         pwmPolarity = s_het1pwmPolarity[pwm];
     }
     else
@@ -1639,11 +1642,11 @@ void pwmGetSignal(hetRAMBASE_t * hetRAM, uint32 pwm, hetSIGNAL_t* signal)
 
     if(hetRAM == hetRAM1)
     {
-        signal->period = ((float64)pwmPeriod * 1163.636F) / 1000.0F;
+        signal->period = ((float64)pwmPeriod * 1745.455F) / 1000.0F;
     }
     else
     {
-        signal->period = ((float64)pwmPeriod * 1163.636F) / 1000.0F;
+        signal->period = ((float64)pwmPeriod * 1745.455F) / 1000.0F;
     }
 }
 
@@ -1837,11 +1840,11 @@ void capGetSignal(hetRAMBASE_t * hetRAM, uint32 cap, hetSIGNAL_t *signal)
 
     if( hetRAM == hetRAM1)
     {
-        signal->period = ((float64)pwmPeriod * 1163.636F) / 1000.0F;
+        signal->period = ((float64)pwmPeriod * 1745.455F) / 1000.0F;
     }
     else
     {
-        signal->period = ((float64)pwmPeriod * 1163.636F) / 1000.0F;
+        signal->period = ((float64)pwmPeriod * 1745.455F) / 1000.0F;
     }
 }
 
