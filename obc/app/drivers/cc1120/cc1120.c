@@ -16,7 +16,8 @@
 
 // TO IMPLEMENT
 #define CC1120_CALIBRATION_TEMPERATURE 0U
-#define CC1120_CALIBRATION_VOLTAGE 0U
+#define CC1120_CALIBRATION_VOLTAGE_MV 730U
+// mV to C
 #define CC1120_TEMPERATURE_COEFFICIENT 2.6733f
 
 // TO IMPLEMENT
@@ -506,7 +507,6 @@ static obc_error_code_t cc1120ReadVoltage(float *voltage, adc_module_t adc, adc_
   obc_error_code_t errCode;
   uint16_t reading = 0;
   RETURN_IF_ERROR_CODE(adcGetSingleData(adc, channel, group, &reading, blockTime));
-
   RETURN_IF_ERROR_CODE(adcDigitalToAnalog(reading, voltage));
 
   return OBC_ERR_CODE_SUCCESS;
@@ -522,10 +522,13 @@ obc_error_code_t cc1120ReadTemperature(float *temperature) {
   RETURN_IF_ERROR_CODE(
       cc1120ReadVoltage(&voltage, CC1120_ADC_MODULE, CC1120_ADC_CHANNEL, CC1120_ADC_GROUP, CC1120_ADC_BLOCK_TIME));
 
+  // convert voltage from volts to millivolts
+  voltage *= 1000.0f;
+
   // conversion formula given for single-point calibration in section 1.4.1 of the
   // user guide found here: https://www.ti.com/lit/an/swra415d/swra415d.pdf?ts=1709859129032
   *temperature =
-      CC1120_CALIBRATION_TEMPERATURE + ((voltage - CC1120_CALIBRATION_VOLTAGE) / CC1120_TEMPERATURE_COEFFICIENT);
+      CC1120_CALIBRATION_TEMPERATURE + ((voltage - CC1120_CALIBRATION_VOLTAGE_MV) / CC1120_TEMPERATURE_COEFFICIENT);
 
   return OBC_ERR_CODE_SUCCESS;
 }
