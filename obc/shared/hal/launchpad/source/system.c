@@ -308,10 +308,21 @@ void mapClocks(void)
                          | (uint32)((uint32)SYS_VCLK << 0U);
 
     /** - Setup synchronous peripheral clock dividers for VCLK1, VCLK2, VCLK3 */
-    systemREG1->CLKCNTL  = (systemREG1->CLKCNTL & 0xF0FFFFFFU)
-                         | (uint32)((uint32)1U << 24U);
+
+    /* Modified VCLK2 and VCLK1 clock ratio to both be HCLK/3. This was done as 
+    initially VCLK2 was HCLK/2 and VCLK was HCLK/3, this was invalid as VCLK2 must 
+    be an integer multiple of VCLK1 frequency As RM46 technical reference states that 
+    VCLKR field must be changed prior to VCLK2R when reducing frequency, 
+    the order has also been switched from what it was before, and a readback
+    is done between the two register writes */
+
     systemREG1->CLKCNTL  = (systemREG1->CLKCNTL & 0xFFF0FFFFU)
                          | (uint32)((uint32)2U << 16U);
+
+    systemREG1->CLKCNTL;
+
+    systemREG1->CLKCNTL  = (systemREG1->CLKCNTL & 0xF0FFFFFFU)
+                         | (uint32)((uint32)2U << 24U);
 
     systemREG2->CLK2CNTL = (systemREG2->CLK2CNTL & 0xFFFFF0F0U)
                          | (uint32)((uint32)1U << 8U)
